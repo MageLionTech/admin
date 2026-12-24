@@ -1,0 +1,77 @@
+/**
+ * Copyright (c) 2026-present Rubén García Rodela
+ * Licensed under the Open Software License version 3.0
+ * SPDX-License-Identifier: OSL-3.0
+ */
+
+.admin__menu .item-magelion-main.level-0 > a::before,
+.admin__menu .item-magelion-main.level-0 > .submenu > .submenu-title::before {
+    background: url("../images/menu-logo.svg") center / contain no-repeat;
+    content: "";
+}
+
+.admin__menu .item-magelion-main.level-0 > a::before {
+    height: 22px;
+    margin: 0 auto 3px;
+    width: 22px;
+}
+
+.admin__menu .item-magelion-main.level-0 > .submenu > .submenu-title {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+}
+
+.admin__menu .item-magelion-main.level-0 > .submenu > .submenu-title::before {
+    flex: 0 0 34px;
+    height: 34px;
+}
+
+/* Keep the heading visible when Magento renders only one group. */
+.admin__menu
+    .item-magelion-main.level-0
+    > .submenu
+    > ul
+    > .level-1:only-of-type
+    > .submenu-group-title,
+.admin__menu
+    .item-magelion-main.level-0
+    > .submenu
+    > ul
+    > .column:only-of-type
+    > ul
+    > .level-1:only-of-type
+    > .submenu-group-title {
+    display: block;
+}
+
+/* Search box in the MageLion Extensions configuration tab. */
+.admin__page-nav-items .input-search-section {
+    border-left: 0;
+    margin: 0 1.5rem 1rem;
+}
+
+.admin__page-nav-items .input-search-section .input-text {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* MageLion logo next to the MageLion Extensions tab title in Configuration. */
+.magelion-extensions .admin__page-nav-title {
+    position: relative;
+}
+
+.magelion-extensions .admin__page-nav-title strong {
+    padding-left: 30px;
+}
+
+.magelion-extensions .admin__page-nav-title::before {
+    background: url("../images/menu-logo.svg") center / contain no-repeat;
+    content: "";
+    height: 22px;
+    left: 1.5rem;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+}

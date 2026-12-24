@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<!--
+Copyright (c) 2026-present Rubén García Rodela
+Licensed under the Open Software License version 3.0
+SPDX-License-Identifier: OSL-3.0
+-->
+
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd"
+>
+    <menu>
+        <add
+            id="MageLion::magelion_main"
+            title="MageLion"
+            translate="title"
+            module="MageLion_Admin"
+            sortOrder="72"
+            resource="Magento_Backend::content"
+        />
+    </menu>
+</config>

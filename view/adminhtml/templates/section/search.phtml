@@ -1,0 +1,63 @@
+<?php
+/**
+ * Copyright (c) 2026-present Rubén García Rodela
+ * Licensed under the Open Software License version 3.0
+ * SPDX-License-Identifier: OSL-3.0
+ */
+
+/**
+ * Search box for the MageLion Extensions configuration tab.
+ *
+ * @var \Magento\Backend\Block\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<script>
+    require([
+        'jquery'
+    ], function ($) {
+        'use strict';
+
+        var searchPlaceholder = '<?= $escaper->escapeJs(__('Search...')) ?>';
+
+        $(document).ready(function () {
+            $('.config-nav-block.magelion-extensions ul.admin__page-nav-items').each(function () {
+                var $items = $(this);
+                if ($items.find('li').length <= 1) {
+                    return;
+                }
+
+                var $input = $('<input/>', {
+                    'type': 'search',
+                    'class': 'input-text admin__control-text',
+                    'placeholder': searchPlaceholder,
+                    'aria-label': searchPlaceholder
+                });
+                $('<li/>', {
+                    'class': 'input-search-section admin__page-nav-item item'
+                }).append($input).prependTo($items);
+            });
+
+            var normalize = function (value) {
+                return (value || '')
+                    .toString()
+                    .trim()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .toLowerCase();
+            };
+
+            $('.config-nav-block.magelion-extensions .input-search-section .input-text').on('input', function () {
+                var query = normalize($(this).val());
+                $(this).closest('.admin__page-nav-items').find('li:not(.input-search-section)').each(function () {
+                    var text = normalize($(this).find('.admin__page-nav-link span').text());
+                    if (text.indexOf(query) === -1) {
+                        $(this).hide();
+                    } else {
+                        $(this).show();
+                    }
+                });
+            });
+        });
+    });
+</script>
