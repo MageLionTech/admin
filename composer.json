@@ -2,7 +2,6 @@
     "name": "magelion/admin",
     "description": "Shared admin navigation and configuration for MageLion Magento modules.",
     "type": "magento2-module",
-    "version": "1.0.0",
     "license": [
         "OSL-3.0"
     ],
